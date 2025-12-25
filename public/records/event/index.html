@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nigeria Athletics Database | Senior Record</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="/assets/images/nigeria-flag.png" alt="Nigeria Flag" style="width:28px; height:auto;">
+    <strong>Nigeria Athletics Database</strong>
+  </div>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/events">Events</a>
+    <a href="/athletes">Athletes</a>
+    <a href="/rankings">Rankings</a>
+    <a href="/records">Records</a>
+    <a href="/results">Results</a>
+  </nav>
+</header>
+
+<main>
+
+  <h2 id="recordTitle">Loading record...</h2>
+
+  <p><strong>Category:</strong> Senior National Record</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Athlete</th>
+        <th>Performance</th>
+        <th>Year</th>
+        <th>Venue</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td id="athlete">—</td>
+        <td id="performance">—</td>
+        <td id="year">—</td>
+        <td id="venue">—</td>
+        <td id="status">Pending federation validation</td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+
+<footer>
+  <p>
+    <strong>Athletics Federation of Nigeria (AFN)</strong><br>
+    Created by <a href="https://www.codebuiltsites.com" target="_blank">www.codebuiltsites.com</a>
+  </p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  function q(name) {
+    return new URLSearchParams(window.location.search).get(name);
+  }
+
+  const sex = q("sex");
+  const eventCode = q("event");
+
+  const EVENT_LABELS = {
+    AT60: "60m",
+    AT100: "100m",
+    AT200: "200m",
+    AT300: "300m",
+    AT400: "400m",
+    AT800: "800m",
+    AT1500: "1500m",
+    AT3000: "3000m",
+    AT5000: "5000m",
+    AT10000: "10,000m",
+    ATRHM: "Half Marathon",
+    ATRMAR: "Marathon",
+
+    AT110H: "110m Hurdles",
+    AT100H: "100m Hurdles",
+    AT400H: "400m Hurdles",
+    AT3000SC: "3000m Steeplechase",
+
+    ATHJ: "High Jump",
+    ATPV: "Pole Vault",
+    ATLJ: "Long Jump",
+    ATTJ: "Triple Jump",
+
+    ATSP: "Shot Put",
+    ATDT: "Discus Throw",
+    ATHT: "Hammer Throw",
+    ATJT: "Javelin Throw",
+
+    ATHEP: "Heptathlon",
+    ATDEC: "Decathlon",
+
+    ATRW20: "20km Walk",
+    ATRW50: "50km Walk"
+  };
+
+  const SENIOR_RECORDS = {
+    Male: {
+      AT100: { athlete: "Olusoji Fasuba", performance: "9.85", year: "2006", venue: "Doha, Qatar", status: "Ratified" },
+      AT200: { athlete: "Divine Oduduru", performance: "19.73", year: "2019", venue: "Austin, USA", status: "Ratified" },
+      AT300: { athlete: "Innocent Egbunike", performance: "31.97", year: "1986", venue: "London, UK", status: "Ratified" },
+      AT400: { athlete: "Innocent Egbunike", performance: "44.17", year: "1987", venue: "Zurich, Switzerland", status: "Ratified" },
+      AT800: { athlete: "Edose Ibadin", performance: "1:44.65", year: "2023", venue: "Washington, USA", status: "Ratified" },
+      AT1500: { athlete: "Ado Maude", performance: "3:42.85", year: "1991", venue: "Cesenatico, Italy", status: "Ratified" },
+      AT3000: { athlete: "Ibrahim Kabir", performance: "8:13.01", year: "1986", venue: "Lage, Germany", status: "Ratified" },
+      AT5000: { athlete: "Timon Gunem", performance: "14:15.50", year: "1993", venue: "Lagos, Nigeria", status: "Ratified" },
+      AT10000: { athlete: "Itsifamus Choolon", performance: "29:04.5h", year: "1998", venue: "Lagos, Nigeria", status: "Ratified" },
+      ATRHM: { athlete: "Emmanuel Gyang", performance: "1:04:18", year: "2013", venue: "Nanning, China", status: "Ratified" },
+      ATRMAR: { athlete: "Abbas Mohamed", performance: "2:16:06", year: "1990", venue: "Lagos, Nigeria", status: "Ratified" },
+
+      AT110H: { athlete: "Antwon Hicks", performance: "13.27", year: "2016", venue: "Sapele, Nigeria", status: "Ratified" },
+      AT400H: { athlete: "Ezekiel Nathaniel", performance: "47.11", year: "2025", venue: "Tokyo, Japan", status: "Ratified" },
+      AT3000SC: { athlete: "Zacharia Fwangfur", performance: "8:58.56", year: "1990", venue: "Lagos, Nigeria", status: "Ratified" },
+
+      ATHJ: { athlete: "Anthony Idiata", performance: "2.27 m", year: "1998", venue: "Rhodes, Greece", status: "Ratified" },
+      ATPV: { athlete: "Peter Moreno", performance: "4.60 m", year: "2015", venue: "Bedford, UK", status: "Ratified" },
+      ATLJ: { athlete: "Yusuf Alli", performance: "8.27 m", year: "1989", venue: "Lagos, Nigeria", status: "Ratified" },
+      ATTJ: { athlete: "Ajayi Agbebaku", performance: "17.26 m", year: "1983", venue: "Edmonton, Canada", status: "Ratified" },
+
+      ATSP: { athlete: "Chukwuebuka Enekwechi", performance: "22.10 m", year: "2025", venue: "Eugene, USA", status: "Ratified" },
+      ATDT: { athlete: "Adewale Olukoju", performance: "67.80 m", year: "1991", venue: "Modesto, USA", status: "Ratified" },
+      ATHT: { athlete: "Chukwuebuka Cornnell Enekwechi", performance: "67.45 m", year: "2022", venue: "Asaba, Nigeria", status: "Ratified" },
+      ATJT: { athlete: "Chinecherem Nnamdi", performance: "82.80 m", year: "2024", venue: "Accra, Ghana", status: "Ratified" },
+
+      ATDEC: { athlete: "Peter Moreno", performance: "7252 pts", year: "2017", venue: "Bedford, UK", status: "Ratified" },
+
+      ATRW20: { athlete: "Bemidele Elegbede", performance: "1:31:27", year: "2015", venue: "Abuja, Nigeria", status: "Ratified" }
+    },
+
+    Female: {
+      AT100: { athlete: "Blessing Okagbare", performance: "10.79", year: "2013", venue: "London, UK", status: "Ratified" },
+      AT200: { athlete: "Favour Ofili", performance: "21.96", year: "2022", venue: "Gainesville, USA", status: "Ratified" },
+      AT300: { athlete: "Fatima Yusuf", performance: "36.25", year: "1990", venue: "Siderno, Italy", status: "Ratified" },
+      AT400: { athlete: "Falilat Ogunkoya", performance: "49.10", year: "1996", venue: "Atlanta, USA", status: "Ratified" },
+
+      AT800: { athlete: "Grace Ebor", performance: "2:02.04", year: "2003", venue: "Abuja, Nigeria", status: "Ratified" },
+
+      AT100H: { athlete: "Tobi Amusan", performance: "12.12", year: "2022", venue: "Eugene, USA", status: "Ratified" },
+      AT400H: { athlete: "Muizat Odumosu", performance: "54.40", year: "2012", venue: "London, UK", status: "Ratified" },
+
+      ATHJ: { athlete: "Temitope Adeshina", performance: "1.96 m", year: "2024", venue: "Texas, USA", status: "Ratified" },
+      ATPV: { athlete: "Victoria Itodo", performance: "3.20 m", year: "2007", venue: "Lagos, Nigeria", status: "Ratified" },
+      ATLJ: { athlete: "Ese Brume", performance: "7.17 m", year: "2021", venue: "Chula Vista, USA", status: "Ratified" },
+      ATTJ: { athlete: "Ruth Usoro", performance: "14.50 m", year: "2021", venue: "Lubbock, USA", status: "Ratified" },
+
+      ATSP: { athlete: "Vivian Chukwuemeka", performance: "18.43 m", year: "2003", venue: "Walnut, USA", status: "Ratified" },
+      ATDT: { athlete: "Chioma Onyekwere", performance: "64.96 m", year: "2023", venue: "Ramona, USA", status: "Ratified" },
+      ATHT: { athlete: "Annette Echikunwoke", performance: "75.49 m", year: "2021", venue: "Tucson, USA", status: "Ratified" },
+      ATJT: { athlete: "Kelechi Nwanaga", performance: "58.15 m", year: "2017", venue: "Ozoro, Nigeria", status: "Ratified" },
+
+      ATHEP: { athlete: "Uhunoma Osazuwa", performance: "6153 pts", year: "2016", venue: "Durban, South Africa", status: "Ratified" }
+    }
+  };
+
+  const record = SENIOR_RECORDS?.[sex]?.[eventCode];  
+  const eventLabel = EVENT_LABELS[eventCode] || eventCode;
+
+  document.getElementById("recordTitle").textContent =
+    (sex || "All") + " " + eventLabel + " Senior National Record";
+
+  if (record) {
+    document.getElementById("athlete").textContent = record.athlete;
+    document.getElementById("performance").textContent = record.performance;
+    document.getElementById("year").textContent = record.year;
+    document.getElementById("venue").textContent = record.venue;
+    document.getElementById("status").textContent = record.status;
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nigeria Athletics Database</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="/assets/images/nigeria-flag.png" alt="Nigeria Flag" style="width:28px; height:auto;">
+    <strong>Nigeria Athletics Database</strong>
+  </div>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/events">Events</a>
+    <a href="/athletes">Athletes</a>
+    <a href="/rankings">Rankings</a>
+    <a href="/records">Records</a>
+    <a href="/results">Results</a>
+  </nav>
+</header>
+
+<main>
+
+  <h2>Sample Athlete</h2>
+  <p>Female | 2011 | Lagos | Dynamic Athletics</p>
+  <span class="badge verified">Verified Athlete</span>
+
+  <h3>Personal Bests</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Event</th>
+        <th>Performance</th>
+        <th>Year</th>
+      </tr>
+    </thead>
+    <tbody id="pbs"></tbody>
+  </table>
+
+  <h3>Competition History</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Competition</th>
+        <th>Event</th>
+        <th>Performance</th>
+      </tr>
+    </thead>
+    <tbody id="history"></tbody>
+  </table>
+
+  <script>
+    const EVENT_LABELS = {
+      AT100: "100m",
+      AT200: "200m"
+    };
+
+    const personalBests = [
+      { event: "AT100", performance: "11.72", year: "2025" },
+      { event: "AT200", performance: "23.72", year: "2025" }
+    ];
+
+    const competitionHistory = [
+      {
+        competition: "National Trials 2025",
+        event: "AT100",
+        performance: "11.72"
+      }
+    ];
+
+    const pbTable = document.getElementById("pbs");
+    personalBests.forEach(pb => {
+      pbTable.innerHTML += `
+        <tr>
+          <td>${EVENT_LABELS[pb.event] || pb.event}</td>
+          <td>${pb.performance}</td>
+          <td>${pb.year}</td>
+        </tr>
+      `;
+    });
+
+    const historyTable = document.getElementById("history");
+    competitionHistory.forEach(race => {
+      historyTable.innerHTML += `
+        <tr>
+          <td>${race.competition}</td>
+          <td>${EVENT_LABELS[race.event] || race.event}</td>
+          <td>${race.performance}</td>
+        </tr>
+      `;
+    });
+  </script>
+
+</main>
+
+<footer>
+  <p>
+    <strong>Athletics Federation of Nigeria (AFN)</strong><br>
+    Created by <a href="https://www.codebuiltsites.com" target="_blank">www.codebuiltsites.com</a>
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nigeria Athletics Database</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="/assets/images/nigeria-flag.png" alt="Nigeria Flag" style="width:28px; height:auto;">
+    <strong>Nigeria Athletics Database</strong>
+  </div>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/events">Events</a>
+    <a href="/athletes">Athletes</a>
+    <a href="/rankings">Rankings</a>
+    <a href="/records">Records</a>
+    <a href="/results">Results</a>
+  </nav>
+</header>
+
+<main>
+
+  <h2>Athletes</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Year of Birth</th>
+        <th>State</th>
+        <th>Club</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr onclick="location.href='/athlete'">
+        <td>Sample Athlete</td>
+        <td>Female</td>
+        <td>2011</td>
+        <td>Lagos</td>
+        <td>Dynamic Athletics</td>
+        <td><span class="badge verified">Verified</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+
+<footer>
+  <p>
+    <strong>Athletics Federation of Nigeria (AFN)</strong><br>
+    Created by <a href="https://www.codebuiltsites.com" target="_blank">www.codebuiltsites.com</a>
+  </p>
+</footer>
+
+</body>
+</html>

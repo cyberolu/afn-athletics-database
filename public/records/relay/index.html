@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nigeria Athletics Database</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="/assets/images/nigeria-flag.png" alt="Nigeria Flag" style="width:28px; height:auto;">
+    <strong>Nigeria Athletics Database</strong>
+  </div>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/events">Events</a>
+    <a href="/athletes">Athletes</a>
+    <a href="/rankings">Rankings</a>
+    <a href="/records">Records</a>
+    <a href="/results">Results</a>
+  </nav>
+</header>
+
+<main>
+
+  <h2 id="relayTitle"></h2>
+
+  <p><strong>Category:</strong> Senior National Relay Record</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Relay Team</th>
+        <th>Performance</th>
+        <th>Year</th>
+        <th>Venue</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td id="team">—</td>
+        <td id="performance">—</td>
+        <td id="year">—</td>
+        <td id="venue">—</td>
+        <td id="status">Pending federation validation</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function q(name) {
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    const sex = q("sex");
+    const eventCode = q("event");
+
+    const relayEventNames = {
+      ATR4x100: "4x100m",
+      ATR4x400: "4x400m"
+    };
+
+    const relayRecords = {
+      Male: {
+        ATR4x100: {
+          team: "Nigeria",
+          performance: "37.91",
+          year: "1999",
+          venue: "Seville, Spain",
+          status: "Ratified"
+        },
+        ATR4x400: {
+          team: "Nigeria",
+          performance: "2:58.68",
+          year: "2000",
+          venue: "Sydney, Australia",
+          status: "Ratified"
+        }
+      },
+      Female: {
+        ATR4x100: {
+          team: "Nigeria",
+          performance: "42.10",
+          year: "—",
+          venue: "—",
+          status: "Ratified"
+        },
+        ATR4x400: {
+          team: "Nigeria",
+          performance: "3:21.04",
+          year: "1996",
+          venue: "Atlanta, USA",
+          status: "Ratified"
+        }
+      }
+    };
+
+    const eventName = relayEventNames[eventCode] || eventCode;
+
+    document.getElementById("relayTitle").textContent =
+      sex + " " + eventName + " Relay Record";
+
+    const record = relayRecords?.[sex]?.[eventCode];
+
+    if (record) {
+      document.getElementById("team").textContent = record.team;
+      document.getElementById("performance").textContent = record.performance;
+      document.getElementById("year").textContent = record.year;
+      document.getElementById("venue").textContent = record.venue;
+      document.getElementById("status").textContent = record.status;
+    }
+  </script>
+
+  <hr>
+
+  <h3>Records Governance</h3>
+
+  <ul>
+    <li><strong>Senior National Records</strong> only are displayed.</li>
+    <li>All records shown are outdoor performances.</li>
+    <li><strong>Ratified</strong> records are confirmed against official sources.</li>
+    <li>Any missing information is marked as <strong>Pending federation validation</strong>.</li>
+    <li>Junior, indoor, school, and para records are excluded at this stage.</li>
+  </ul>
+
+</main>
+
+<footer>
+  <p>
+    <strong>Athletics Federation of Nigeria (AFN)</strong><br>
+    Created by <a href="https://www.codebuiltsites.com" target="_blank">www.codebuiltsites.com</a>
+  </p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nigeria Athletics Database</title>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="/assets/images/nigeria-flag.png" alt="Nigeria Flag" style="width:28px; height:auto;">
+    <strong>Nigeria Athletics Database</strong>
+  </div>
+
+  <nav>
+    <a href="/">Home</a>
+    <a href="/events">Events</a>
+    <a href="/athletes">Athletes</a>
+    <a href="/rankings">Rankings</a>
+    <a href="/records">Records</a>
+    <a href="/results">Results</a>
+  </nav>
+</header>
+
+<main>
+
+  <h2>Rankings</h2>
+
+  <p id="rankingContext"></p>
+
+  <div>
+    <label for="ageGroup">Age Group:</label>
+    <select id="ageGroup">
+      <option>All</option>
+      <option>U13</option>
+      <option>U15</option>
+      <option>U17</option>
+      <option>U20</option>
+      <option>Senior</option>
+    </select>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Athlete</th>
+        <th>Performance</th>
+        <th>Club</th>
+        <th>Year</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Sample Athlete</td>
+        <td>11.72</td>
+        <td>Dynamic Athletics</td>
+        <td>2025</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+  function getQueryParam(param) {
+    const params = new URLSearchParams(window.location.search);
+    return params.get(param);
+  }
+
+  const sex = getQueryParam("sex") || "All";
+  const eventCode = getQueryParam("event");
+
+  const EVENT_LABELS = {
+    AT60: "60m",
+    AT100: "100m",
+    AT200: "200m",
+    AT400: "400m",
+
+    AT60H: "60m Hurdles",
+    AT100H: "100m Hurdles",
+    AT110H: "110m Hurdles",
+    AT400H: "400m Hurdles",
+
+    AT800: "800m",
+    AT1500: "1500m",
+    ATMILE: "Mile",
+
+    AT3000: "3000m",
+    AT3000SC: "3000m Steeplechase",
+    AT5000: "5000m",
+    AT10000: "10,000m",
+
+    ATR4x100: "4x100m Relay",
+    ATR4x200: "4x200m Relay",
+    ATR4x400: "4x400m Relay",
+    ATR4x400MX: "4x400m Mixed Relay",
+
+    ATHJ: "High Jump",
+    ATPV: "Pole Vault",
+    ATLJ: "Long Jump",
+    ATTJ: "Triple Jump",
+
+    ATSP: "Shot Put",
+    ATDT: "Discus Throw",
+    ATHT: "Hammer Throw",
+    ATJT: "Javelin Throw",
+
+    ATHEP: "Heptathlon",
+    ATDEC: "Decathlon"
+  };
+
+  const eventLabel = eventCode ? (EVENT_LABELS[eventCode] || eventCode) : "All Events";
+
+  const context = document.getElementById("rankingContext");
+
+  context.innerHTML =
+    '<span class="' +
+    (sex === "Male" ? "male" : sex === "Female" ? "female" : "") +
+    '">' +
+    sex +
+    '</span> | ' +
+    eventLabel +
+    " Rankings";
+</script>
+
+
+</main>
+
+<footer>
+  <p>
+    <strong>Athletics Federation of Nigeria (AFN)</strong><br>
+    Created by <a href="https://www.codebuiltsites.com" target="_blank">www.codebuiltsites.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
